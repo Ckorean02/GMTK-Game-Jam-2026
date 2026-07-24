@@ -3,8 +3,8 @@ guid: 068ac084091da5b44a9628370f6ddb75
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3821401675298818707
-    second: WallTiles 1_0
+      213: -355015002225083662
+    second: WallTiles_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,10 +126,10 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 71ac09a89eafb4f408a711eaaa2984f2
-      internalID: 189918136
+      spriteID: 2fa70768cbbb21bf0800000000000000
+      internalID: -355015002225083662
       vertices: []
       indices: 
       edges: []
@@ -150,8 +150,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d79fab7c1438e034e95b25dae593dd05
-      internalID: -275994960
+      spriteID: 1f9429d62c2dfa2438d932ebc50a3244
+      internalID: 265083628
       vertices: []
       indices: 
       edges: []
@@ -172,8 +172,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e0921ba399ad1b54db3ecb52b99cd2e8
-      internalID: 379697501
+      spriteID: 7a5579346afecd346bc22723846bae83
+      internalID: -1292534901
       vertices: []
       indices: 
       edges: []
@@ -194,8 +194,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6e838ca1d3b5ff146b39ffd7316d21f5
-      internalID: -578659362
+      spriteID: 0b0ff83a6a0c30e43b984907d885b038
+      internalID: 160420612
       vertices: []
       indices: 
       edges: []
@@ -216,8 +216,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1df3b6f1e1d5fc240b778c6c1c4eed32
-      internalID: 706454634
+      spriteID: 13f85ef578431c7449c94ce4bd07d34f
+      internalID: -721852235
       vertices: []
       indices: 
       edges: []
@@ -238,8 +238,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 69e481ec1311ed1489b265739b8f86b2
-      internalID: 471339654
+      spriteID: 5cb7beaee8310c94ca41dae3477eb87d
+      internalID: -299625513
       vertices: []
       indices: 
       edges: []
@@ -260,8 +260,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 623d54dbd02432e46ad727bd63d25f3c
-      internalID: -1903405413
+      spriteID: 4eeff2233b9574f40b470dfc32126ba6
+      internalID: -786146836
       vertices: []
       indices: 
       edges: []
@@ -282,8 +282,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ff60ecb3164d1264f984c9be9c335cbd
-      internalID: 428434104
+      spriteID: d81b6f52ea02eec4e818a54f9d54f113
+      internalID: 751026696
       vertices: []
       indices: 
       edges: []
@@ -304,8 +304,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e68fe0b7df713854390bac13726c6697
-      internalID: 894109803
+      spriteID: bb55f00d71a01624fbca57cf23a7b338
+      internalID: 1097340345
       vertices: []
       indices: 
       edges: []
@@ -314,7 +314,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 1b5caf192fd627f45a2291069996510b
+    spriteID: 73ee1957094e4c645b3c7300a3f631f4
     internalID: 0
     vertices: []
     indices: 
@@ -326,15 +326,15 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      WallTiles_0: 189918136
-      WallTiles_1: -275994960
-      WallTiles_2: 379697501
-      WallTiles_3: -578659362
-      WallTiles_4: 706454634
-      WallTiles_5: 471339654
-      WallTiles_6: -1903405413
-      WallTiles_7: 428434104
-      WallTiles_8: 894109803
+      WallTiles_0: -355015002225083662
+      WallTiles_1: 265083628
+      WallTiles_2: -1292534901
+      WallTiles_3: 160420612
+      WallTiles_4: -721852235
+      WallTiles_5: -299625513
+      WallTiles_6: -786146836
+      WallTiles_7: 751026696
+      WallTiles_8: 1097340345
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
