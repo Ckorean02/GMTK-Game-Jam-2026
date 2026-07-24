@@ -1,6 +1,8 @@
 using System;
+using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public class StateManager : MonoBehaviour
 {
@@ -13,6 +15,7 @@ public class StateManager : MonoBehaviour
     public int CurrentValue => currentValue;
 
     public event Action OnValueChanged;
+
 
     private void Awake()
     {
@@ -57,7 +60,8 @@ public class StateManager : MonoBehaviour
 
     public void WinLevel()
     {
-
+        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        SceneManager.LoadScene(currentSceneIndex + 1);
     }
 
 }
