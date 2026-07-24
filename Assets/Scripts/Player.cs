@@ -2,15 +2,17 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour
+public class Player : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private Transform movePoint;
 
     [SerializeField] private LayerMask wallLayer;
+    [SerializeField] private LayerMask winLayer;
     [SerializeField] private Vector2 castSize = new Vector2(0.8f, 0.8f);
 
     private bool wasMoving = false;
+    private Vector3 startingPoint;
 
     private void OnEnable()
     {
@@ -22,9 +24,12 @@ public class PlayerController : MonoBehaviour
         DirectionController.OnDirectionClicked -= MovePlayer;
     }
 
+
     void Start()
     {
         movePoint.parent = null;
+
+        startingPoint = transform.position;
     }
 
     private void Update()
@@ -36,7 +41,21 @@ public class PlayerController : MonoBehaviour
 
         if (wasMoving && !isMoving)
         {
-            CountdownStateMachine.Instance.CountDown();
+            StateManager.Instance.CountDown();
+
+            // Check Win Condition
+            if (StateManager.Instance.CurrentValue == 0)
+            {
+                if (Physics2D.OverlapBox(transform.position, castSize, 0f, winLayer) != null)
+                {
+                    StateManager.Instance.WinLevel();
+                }
+                else
+                {
+                    StateManager.Instance.ResetToStart();
+                }
+            }
+
         }
 
         wasMoving = isMoving;
@@ -68,7 +87,7 @@ public class PlayerController : MonoBehaviour
         }
 
         // Stop at wall
-        float distance = CountdownStateMachine.Instance.CurrentValue;
+        float distance = StateManager.Instance.CurrentValue;
 
         RaycastHit2D hit = Physics2D.BoxCast(movePoint.position, castSize, 0f, dir, distance, wallLayer);
 
@@ -84,6 +103,11 @@ public class PlayerController : MonoBehaviour
         {
             return; // Don't trigger a move if moving into wall already
         }
+    }
 
+    public void ResetPosition()
+    {
+        transform.position = startingPoint;
+        movePoint.position = startingPoint;
     }
 }

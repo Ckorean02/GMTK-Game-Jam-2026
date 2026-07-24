@@ -10,17 +10,17 @@ public class PlayerVisual : MonoBehaviour
 
     private void Start()
     {
-        CountdownStateMachine.Instance.OnValueChanged += ChangeSprite;
+        StateManager.Instance.OnValueChanged += ChangeSprite;
     }
 
     private void OnDisable()
     {
-        CountdownStateMachine.Instance.OnValueChanged -= ChangeSprite;
+        StateManager.Instance.OnValueChanged -= ChangeSprite;
     }
 
     // Listener for OnValueChanged event
     private void ChangeSprite()
     {
-        playerRenderer.sprite = numberSprites[CountdownStateMachine.Instance.CurrentValue];
+        playerRenderer.sprite = numberSprites[StateManager.Instance.CurrentValue];
     }
 }

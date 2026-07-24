@@ -2,10 +2,11 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class CountdownStateMachine : MonoBehaviour
+public class StateManager : MonoBehaviour
 {
-    public static CountdownStateMachine Instance { get; private set; }
+    public static StateManager Instance { get; private set; }
 
+    [SerializeField] private Player playerReference;
     [SerializeField] private int startingValue = 8;
 
     private int currentValue;
@@ -51,6 +52,12 @@ public class CountdownStateMachine : MonoBehaviour
     public void ResetToStart()
     {
         SetValue(startingValue);
+        playerReference.ResetPosition();
+    }
+
+    public void WinLevel()
+    {
+
     }
 
 }
