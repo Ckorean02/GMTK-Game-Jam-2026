@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -10,7 +11,7 @@ public class CountdownStateMachine : MonoBehaviour
     private int currentValue;
     public int CurrentValue => currentValue;
 
-    public UnityEvent<int> OnValueChanged;
+    public event Action OnValueChanged;
 
     private void Awake()
     {
@@ -26,7 +27,7 @@ public class CountdownStateMachine : MonoBehaviour
 
     private void Start()
     {
-        OnValueChanged?.Invoke(currentValue);
+        OnValueChanged?.Invoke();
     }
 
     public void CountDown(int amount = 1)
@@ -44,7 +45,7 @@ public class CountdownStateMachine : MonoBehaviour
         if (newValue == currentValue) return;
 
         currentValue = newValue;
-        OnValueChanged?.Invoke(currentValue);
+        OnValueChanged?.Invoke();
     }
 
     public void ResetToStart()
