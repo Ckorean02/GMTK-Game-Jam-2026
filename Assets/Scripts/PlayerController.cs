@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -7,6 +8,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform movePoint;
 
     [SerializeField] private LayerMask wallLayer;
+    [SerializeField] private Vector2 castSize = new Vector2(0.8f, 0.8f);
+
+    private bool wasMoving = false;
 
     private void OnEnable()
     {
@@ -26,10 +30,21 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         transform.position = Vector3.MoveTowards(transform.position, movePoint.position, moveSpeed * Time.deltaTime);
+
+        // When Player reaches target, count down
+        bool isMoving = Vector3.Distance(transform.position, movePoint.position) >= .05f;
+
+        if (wasMoving && !isMoving)
+        {
+            CountdownStateMachine.Instance.CountDown();
+        }
+
+        wasMoving = isMoving;
     }
 
     private void MovePlayer(Direction direction)
     {
+        // Only move when not moving
         if (Vector3.Distance(transform.position, movePoint.position) >= .05f) return;
 
         Vector3 dir;
@@ -52,7 +67,23 @@ public class PlayerController : MonoBehaviour
                 break;
         }
 
-        movePoint.position += dir * CountdownStateMachine.Instance.CurrentValue;
+        // Stop at wall
+        float distance = CountdownStateMachine.Instance.CurrentValue;
+
+        RaycastHit2D hit = Physics2D.BoxCast(movePoint.position, castSize, 0f, dir, distance, wallLayer);
+
+        if (hit.collider == null)
+        {
+            movePoint.position += dir * distance;
+        }
+        else if (hit.distance >= 1)
+        {
+            float safeDistance = Mathf.Floor(hit.distance);
+            movePoint.position += dir * safeDistance;
+        } else
+        {
+            return; // Don't trigger a move if moving into wall already
+        }
 
     }
 }
