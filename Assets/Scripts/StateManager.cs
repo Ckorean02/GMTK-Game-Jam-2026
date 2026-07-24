@@ -15,6 +15,7 @@ public class StateManager : MonoBehaviour
     public int CurrentValue => currentValue;
 
     public event Action OnValueChanged;
+    public event Action OnReachedMin;
 
 
     private void Awake()
@@ -50,12 +51,13 @@ public class StateManager : MonoBehaviour
 
         currentValue = newValue;
         OnValueChanged?.Invoke();
+
+        if (currentValue == 0) OnReachedMin?.Invoke();
     }
 
-    public void ResetToStart()
+    public void ResetLevel()
     {
         SetValue(startingValue);
-        playerReference.ResetPosition();
     }
 
     public void WinLevel()

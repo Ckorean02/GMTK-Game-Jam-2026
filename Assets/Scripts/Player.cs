@@ -5,6 +5,7 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float resetMoveSpeed = 15f;
     [SerializeField] private Transform movePoint;
 
     [SerializeField] private LayerMask wallLayer;
@@ -12,16 +13,13 @@ public class Player : MonoBehaviour
     [SerializeField] private Vector2 castSize = new Vector2(0.8f, 0.8f);
 
     private bool wasMoving = false;
+    private bool resetting = false;
     private Vector3 startingPoint;
-
-    private void OnEnable()
-    {
-        DirectionController.OnDirectionClicked += MovePlayer;
-    }
 
     private void OnDisable()
     {
-        DirectionController.OnDirectionClicked -= MovePlayer;
+        DirectionController.OnDirectionClicked -= MoveTargetPoint;
+        StateManager.Instance.OnReachedMin -= WhenPlayerReachesZero;
     }
 
 
@@ -30,38 +28,35 @@ public class Player : MonoBehaviour
         movePoint.parent = null;
 
         startingPoint = transform.position;
+
+        DirectionController.OnDirectionClicked += MoveTargetPoint;
+        StateManager.Instance.OnReachedMin += WhenPlayerReachesZero;
     }
 
     private void Update()
     {
-        transform.position = Vector3.MoveTowards(transform.position, movePoint.position, moveSpeed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, movePoint.position, (resetting ? resetMoveSpeed : moveSpeed) * Time.deltaTime);
 
         // When Player reaches target, count down
         bool isMoving = Vector3.Distance(transform.position, movePoint.position) >= .05f;
 
         if (wasMoving && !isMoving)
         {
-            StateManager.Instance.CountDown();
-
-            // Check Win Condition
-            if (StateManager.Instance.CurrentValue == 0)
+            if (resetting)
             {
-                if (Physics2D.OverlapBox(transform.position, castSize, 0f, winLayer) != null)
-                {
-                    StateManager.Instance.WinLevel();
-                }
-                else
-                {
-                    StateManager.Instance.ResetToStart();
-                }
+                resetting = false;
+                StateManager.Instance.ResetLevel();
             }
-
+            else
+            {
+                StateManager.Instance.CountDown();
+            }
         }
 
         wasMoving = isMoving;
     }
 
-    private void MovePlayer(Direction direction)
+    private void MoveTargetPoint(Direction direction)
     {
         // Only move when not moving
         if (Vector3.Distance(transform.position, movePoint.position) >= .05f) return;
@@ -105,9 +100,16 @@ public class Player : MonoBehaviour
         }
     }
 
-    public void ResetPosition()
+    private void WhenPlayerReachesZero()
     {
-        transform.position = startingPoint;
-        movePoint.position = startingPoint;
+        if (Physics2D.OverlapBox(transform.position, castSize, 0f, winLayer) != null)
+        {
+            StateManager.Instance.WinLevel();
+        }
+        else
+        {
+            movePoint.position = startingPoint;
+            resetting = true;
+        }
     }
 }

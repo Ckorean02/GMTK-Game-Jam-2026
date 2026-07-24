@@ -11,6 +11,8 @@ public class PlayerVisual : MonoBehaviour
     private void Start()
     {
         StateManager.Instance.OnValueChanged += ChangeSprite;
+
+        ChangeSprite();
     }
 
     private void OnDisable()
