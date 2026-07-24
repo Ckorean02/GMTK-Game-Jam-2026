@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -7,38 +8,51 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private LayerMask wallLayer;
 
-    private float horizontalInput;
-    private float verticalInput;
-    private float moveDistance;
+    private void OnEnable()
+    {
+        DirectionController.OnDirectionClicked += MovePlayer;
+    }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private void OnDisable()
+    {
+        DirectionController.OnDirectionClicked -= MovePlayer;
+    }
+
     void Start()
     {
         movePoint.parent = null;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        // Update Player position
         transform.position = Vector3.MoveTowards(transform.position, movePoint.position, moveSpeed * Time.deltaTime);
+    }
 
-        // Check if Player is ready to move again
-        if (Vector3.Distance(transform.position, movePoint.position) <= .05f)
-        {   
-            // Horizontal Movement
-            horizontalInput = Input.GetAxisRaw("Horizontal");
-            if (Mathf.Abs(horizontalInput) == 1f)
-            {
-                movePoint.position += new Vector3(horizontalInput, 0f, 0f);
-            }
+    private void MovePlayer(Direction direction)
+    {
+        if (Vector3.Distance(transform.position, movePoint.position) >= .05f) return;
 
-            // Vertical Movement
-            verticalInput = Input.GetAxisRaw("Vertical");
-            if (Mathf.Abs(verticalInput) == 1f)
-            {
-                movePoint.position += new Vector3(0f, verticalInput, 0f);
-            }
+        Vector3 dir;
+        switch (direction)
+        {
+            case Direction.Up:
+                dir = Vector3.up;
+                break;
+            case Direction.Down:
+                dir = Vector3.down;
+                break;
+            case Direction.Left:
+                dir = Vector3.left;
+                break;
+            case Direction.Right:
+                dir = Vector3.right;
+                break;
+            default:
+                dir = Vector3.zero;
+                break;
         }
+
+        movePoint.position += dir * CountdownStateMachine.Instance.CurrentValue;
+
     }
 }
