@@ -108,8 +108,13 @@ public class Player : MonoBehaviour
         }
         else
         {
-            movePoint.position = startingPoint;
-            resetting = true;
+            ResetMovePoint();
         }
+    }
+
+    public void ResetMovePoint()
+    {
+        movePoint.position = startingPoint;
+        resetting = true;
     }
 }
