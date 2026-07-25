@@ -44,9 +44,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: eb22e8df39086764f8b6c1d399146903, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.4
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -146,3 +146,4 @@ MonoBehaviour:
   clickSFX: {fileID: 8300000, guid: 2d16099409155374db5a3d78ec00560f, type: 3}
   winSFX: {fileID: 8300000, guid: 5220db14be1040a42952ef0e9e432a4a, type: 3}
   loseSFX: {fileID: 8300000, guid: acb14c62d8c413b41a6c47c763656384, type: 3}
+  movePitch: 0.8
