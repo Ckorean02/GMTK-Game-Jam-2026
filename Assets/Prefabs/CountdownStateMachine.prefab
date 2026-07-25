@@ -45,4 +45,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CountdownStateMachine
   playerReference: {fileID: 0}
-  startingValue: 4
+  startingValue: 8
