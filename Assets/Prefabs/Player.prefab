@@ -80,7 +80,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 100
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7354571339646264579, guid: 6df30f883127aaf4dbca91a80c21e843, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -202,3 +202,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   castSize: {x: 0.8, y: 0.8}
+  audioSource: {fileID: 0}
+  winSFX: {fileID: 8300000, guid: 5220db14be1040a42952ef0e9e432a4a, type: 3}
+  loseSFX: {fileID: 8300000, guid: acb14c62d8c413b41a6c47c763656384, type: 3}

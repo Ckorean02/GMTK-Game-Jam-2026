@@ -98,6 +98,8 @@ public class Player : MonoBehaviour
         {
             return; // Don't trigger a move if moving into wall already
         }
+
+        PlayMoveSFX();
     }
 
     private void WhenPlayerReachesZero()
@@ -105,10 +107,21 @@ public class Player : MonoBehaviour
         if (Physics2D.OverlapBox(transform.position, castSize, 0f, winLayer) != null)
         {
             StateManager.Instance.WinLevel();
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayWinSFX();
+            }
+
         }
         else
         {
             ResetMovePoint();
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayLoseSFX();
+            }
         }
     }
 
@@ -116,5 +129,13 @@ public class Player : MonoBehaviour
     {
         movePoint.position = startingPoint;
         resetting = true;
+    }
+
+    public void PlayMoveSFX()
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayMoveSFX(resetting);
+        }
     }
 }
