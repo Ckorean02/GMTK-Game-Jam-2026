@@ -53,6 +53,13 @@ public class Player : MonoBehaviour
             }
         }
 
+        // Fix for when player ends at starting location
+        if (!wasMoving && !isMoving && resetting)
+        {
+            resetting = false;
+            StateManager.Instance.ResetLevel();
+        }
+
         wasMoving = isMoving;
     }
 
